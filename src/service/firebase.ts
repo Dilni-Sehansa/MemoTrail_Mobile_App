@@ -1,6 +1,6 @@
-
 import { initializeApp } from 'firebase/app';
 import { initializeAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // @ts-expect-error Firebase TypeScript declarations do not expose this React Native export
 import { getReactNativePersistence } from 'firebase/auth';
@@ -22,3 +22,5 @@ const app = initializeApp(firebaseConfig);
 export const auth = initializeAuth(app, {
   persistence: getReactNativePersistence(AsyncStorage),
 });
+
+export const db = getFirestore(app);
