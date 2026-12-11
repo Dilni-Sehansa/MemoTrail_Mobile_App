@@ -10,9 +10,45 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Camera, Users } from 'lucide-react-native';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { auth } from '../../service/firebase';
 
 export default function Home() {
   const router = useRouter();
+
+  const [profilePhoto, setProfilePhoto] = useState<string | null>(null);
+
+useFocusEffect(
+  useCallback(() => {
+    let isActive = true;
+
+    const loadProfilePhoto = async () => {
+      try {
+        const currentUser = auth.currentUser;
+
+        if (currentUser) {
+          const savedPhoto = await AsyncStorage.getItem(
+            `profilePhoto_${currentUser.uid}`
+          );
+
+          if (isActive) {
+            setProfilePhoto(savedPhoto);
+          }
+        }
+      } catch (error) {
+        console.log('Error loading profile picture:', error);
+      }
+    };
+
+    loadProfilePhoto();
+
+    return () => {
+      isActive = false;
+    };
+  }, [])
+);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -37,7 +73,15 @@ export default function Home() {
               style={styles.profileButton}
               onPress={() => router.push('/(dashboard)/profile')}
             >
-              <Text style={styles.profileIcon}>👤</Text>
+              
+                {profilePhoto ? (
+                    <Image
+                    source={{ uri: profilePhoto }}
+                    style={styles.profileImage}
+                    />
+                    ) : (
+                    <Text style={styles.profileIcon}>👤</Text>
+                    )}
             </TouchableOpacity>
           </View>
 
@@ -179,11 +223,18 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF6D8',
     justifyContent: 'center',
     alignItems: 'center',
+    overflow: 'hidden',
   },
 
   profileIcon: {
     fontSize: 21,
   },
+
+  profileImage: {
+  width: '100%',
+  height: '100%',
+  borderRadius: 22,
+},
 
   welcomeSection: {
     marginBottom: 22,
