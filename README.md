@@ -78,6 +78,26 @@ npx expo start
 
 Scan the QR code using Expo Go to run the application on a mobile device.
 
+## Android APK Build
+
+MemoTrail uses Expo Application Services (EAS) to create an Android APK.
+
+### Build APK
+
+1. Log in to your Expo account:
+
+   ```bash
+   npx eas-cli@latest login
+   ```
+
+2. Build the Android APK:
+
+   ```bash
+   npx eas-cli@latest build --platform android --profile preview
+   ```
+
+3. After the build completes, download the APK from the Expo build page.
+
 ## Data Storage
 
 MemoTrail uses Firebase Authentication to manage user accounts and Cloud Firestore to store memory information.
@@ -104,14 +124,27 @@ MemoTrail/
 ├── src/
 │   ├── app/
 │   │   ├── (auth)/
+│   │   │   ├── login.tsx
+│   │   │   └── register.tsx
 │   │   ├── (dashboard)/
+│   │   │   ├── add-memory.tsx
+│   │   │   ├── home.tsx
+│   │   │   ├── memories.tsx
+│   │   │   └── profile.tsx
 │   │   ├── _layout.tsx
 │   │   └── index.tsx
+│   ├── assets/
+│   │   └── images/
+│   │       └── homePic.png
+│   ├── constants/
 │   ├── context/
+│   │   └── AuthContext.tsx
 │   ├── hooks/
-│   └── service/
-│       └── firebase.ts
+│   ├── service/
+│   │   └── firebase.ts
+│   └── global.css
 ├── app.json
+├── eas.json
 ├── package.json
 └── README.md
 ```
